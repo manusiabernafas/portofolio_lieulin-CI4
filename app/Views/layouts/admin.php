@@ -24,6 +24,7 @@
             <a href="<?= base_url('admin/skills') ?>">Skills</a>
             <a href="<?= base_url('admin/software') ?>">Software</a>
             <a href="<?= base_url('admin/social') ?>">Social Media</a>
+            <a href="<?= base_url('admin/messages') ?>">Messages</a>
             <a href="<?= base_url('admin/settings') ?>">Settings</a>
             <a href="<?= base_url('admin/logout') ?>">Logout</a>
         </nav>

@@ -14,24 +14,25 @@ class UploadController extends Controller
         'resume',
     ];
 
-    public function serve(string $folder, string $file)
+    public function serve(string ...$segments)
     {
-        $folder = str_replace(['\\', "\0"], '', $folder);
-        $file   = str_replace(['\\', "\0"], '', $file);
-
-        $root = realpath(WRITEPATH . 'uploads');
-        $path = WRITEPATH . 'uploads/' . $folder . '/' . $file;
-        $real = realpath($path);
-
-        $allowed = false;
-        foreach (self::FOLDERS as $allowedFolder) {
-            if ($folder === $allowedFolder || str_starts_with($folder, $allowedFolder . '/')) {
-                $allowed = true;
-                break;
-            }
+        if (empty($segments)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
-        if (! $allowed || $root === false || $real === false || ! str_starts_with($real, $root) || ! is_file($real)) {
+        $segments = array_map(static fn ($s) => str_replace(['\\', "\0", '..'], '', $s), $segments);
+        $topFolder = $segments[0] ?? '';
+
+        if (! in_array($topFolder, self::FOLDERS, true)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $root = realpath(WRITEPATH . 'uploads');
+        $relativePath = implode(DIRECTORY_SEPARATOR, $segments);
+        $path = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . $relativePath;
+        $real = realpath($path);
+
+        if ($root === false || $real === false || ! str_starts_with($real, $root) || ! is_file($real)) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 

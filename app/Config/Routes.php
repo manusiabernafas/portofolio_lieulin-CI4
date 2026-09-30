@@ -14,7 +14,7 @@ $routes->get('contact', 'ContactController::index');
 $routes->post('contact', 'ContactController::submit');
 $routes->get('sitemap.xml', 'SeoController::sitemap');
 $routes->get('robots.txt', 'SeoController::robots');
-$routes->get('uploads/(:segment)/(:any)', 'UploadController::serve/$1/$2');
+$routes->get('uploads/(:any)', 'UploadController::serve/$1');
 
 $routes->group('admin', static function (RouteCollection $routes) {
     $routes->get('login', 'Admin\AuthController::login', ['filter' => 'guest']);
@@ -68,6 +68,9 @@ $routes->group('admin', static function (RouteCollection $routes) {
     $routes->post('social/(:num)', 'Admin\AdminSocialController::update/$1', ['filter' => 'auth']);
     $routes->post('social/(:num)/delete', 'Admin\AdminSocialController::delete/$1', ['filter' => 'auth']);
     $routes->post('social/reorder', 'Admin\AdminSocialController::reorder', ['filter' => 'auth']);
+
+    $routes->get('messages', 'Admin\AdminMessageController::index', ['filter' => 'auth']);
+    $routes->post('messages/(:num)/delete', 'Admin\AdminMessageController::delete/$1', ['filter' => 'auth']);
 
     $routes->get('settings', 'Admin\AdminSettingsController::index', ['filter' => 'auth']);
     $routes->post('settings', 'Admin\AdminSettingsController::update', ['filter' => 'auth']);

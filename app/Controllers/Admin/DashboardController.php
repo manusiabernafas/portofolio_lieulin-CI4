@@ -2,6 +2,7 @@
 
 namespace App\Controllers\Admin;
 
+use App\Models\ContactMessageModel;
 use App\Models\ExperienceModel;
 use App\Models\ProjectModel;
 use App\Models\SkillModel;
@@ -18,6 +19,7 @@ class DashboardController extends AdminBaseController
                 'skills'      => model(SkillModel::class)->countAllResults(),
                 'experiences' => model(ExperienceModel::class)->countAllResults(),
                 'software'    => model(SoftwareModel::class)->countAllResults(),
+                'messages'    => model(ContactMessageModel::class)->countAllResults(),
             ],
         ]);
     }
