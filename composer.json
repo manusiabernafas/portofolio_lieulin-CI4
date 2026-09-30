@@ -1,0 +1,27 @@
+{
+    "name": "portfolio/personal-ci4",
+    "description": "Personal portfolio website built with CodeIgniter 4",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "laminas/laminas-escaper": "^2.18",
+        "psr/log": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CodeIgniter\\": "system/",
+            "App\\": "app/"
+        },
+        "exclude-from-classmap": [
+            "**/Database/Migrations/**"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}

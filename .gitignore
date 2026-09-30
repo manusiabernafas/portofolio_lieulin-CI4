@@ -1,0 +1,16 @@
+.env
+vendor/
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/debugbar/*
+writable/uploads/**/*
+!writable/uploads/**/.gitkeep
+!writable/cache/index.html
+!writable/logs/index.html
+!writable/session/index.html
+php_errors.log
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
